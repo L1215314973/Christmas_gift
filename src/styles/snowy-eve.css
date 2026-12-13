@@ -1,0 +1,201 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #081322;
+  color: #faf0db;
+}
+
+body { margin: 0; }
+
+.scene-viewport { position: absolute; inset: 0; }
+
+.scene-stage {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 68% 28%, #285455 0, transparent 48%),
+    linear-gradient(155deg, #071321 8%, #142a41 58%, #233746);
+}
+
+.scene-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.scene-stage canvas:active { cursor: grabbing; }
+
+.scene-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, #040914bd 0, #06102046 20%, transparent 45%),
+    radial-gradient(ellipse at 58% 39%, transparent 38%, #0409184a 100%);
+}
+
+.scene-title {
+  position: absolute;
+  z-index: 2;
+  left: max(clamp(1.75rem, 5.5vw, 7rem), env(safe-area-inset-left));
+  bottom: clamp(4.9rem, 13.25vh, 10rem);
+  max-width: 37%;
+  pointer-events: none;
+  text-shadow: 0 3px 35px #050e1bab;
+}
+
+.scene-name {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 clamp(0.6rem, 1.45vh, 1.15rem);
+  color: #e4c699;
+  font-size: 0.86rem;
+  letter-spacing: 0.29em;
+}
+
+.scene-name svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  stroke-width: 1.45;
+}
+
+.scene-title h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.65rem, 5.45vw, 5.9rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+}
+
+.scene-title em {
+  display: block;
+  color: #ffdcaa;
+  padding-right: 0.08em;
+}
+
+.scene-controls, .scene-footer, .scene-loading {
+  position: absolute;
+  z-index: 3;
+}
+
+.scene-controls {
+  display: flex;
+  gap: 0.45rem;
+  top: max(1.4rem, env(safe-area-inset-top));
+  right: max(1.65rem, env(safe-area-inset-right));
+}
+
+.scene-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  inset: auto max(1.65rem, env(safe-area-inset-right)) max(1.3rem, env(safe-area-inset-bottom))
+    max(1.65rem, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.scene-footer p, .scene-loading {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #e7edf6;
+  text-shadow: 0 2px 10px #09121e;
+}
+
+.scene-loading {
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  left: max(1.65rem, env(safe-area-inset-left));
+}
+
+.scene-button, .scene-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #f2dec739;
+  border-radius: 999px;
+  background: #0a192bc9;
+  color: #faf0df;
+  font: inherit;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  backdrop-filter: blur(8px);
+}
+
+.scene-icon { padding-inline: 0.68rem; }
+.scene-icon svg, .scene-button svg { width: 1rem; height: 1rem; stroke-width: 1.6; }
+.scene-icon:hover, .scene-button:hover { background: #26374c; }
+.scene-icon:focus-visible, .scene-button:focus-visible { outline: 2px solid #ffdcaa; outline-offset: 3px; }
+.scene-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+.scene-fallback { max-width: 22rem; margin-top: 1.5rem; color: #e7edf6; line-height: 1.65; }
+.scene-fallback p { margin: 0 0 1rem; }
+.touch-hint { display: none; }
+
+@media (pointer: coarse) {
+  .mouse-hint { display: none; }
+  .touch-hint { display: block; }
+}
+
+@media (max-aspect-ratio: 17/20) {
+  .scene-shade {
+    background:
+      linear-gradient(180deg, #0612255c, transparent 22%, transparent 79%, #040914c9),
+      radial-gradient(ellipse at 50% 47%, transparent 45%, #04101b43 100%);
+  }
+
+  .scene-title {
+    top: max(4.1rem, calc(env(safe-area-inset-top) + 3.4rem));
+    bottom: auto;
+    left: 0.65rem;
+    right: 0.65rem;
+    max-width: none;
+    text-align: center;
+  }
+
+  .scene-name { justify-content: center; margin-bottom: 0.75rem; }
+  .scene-title h1 { font-size: clamp(1.9rem, 9.2vw, 4rem); white-space: nowrap; }
+  .scene-title em { display: inline; }
+  .scene-controls { top: max(0.7rem, env(safe-area-inset-top)); right: max(0.8rem, env(safe-area-inset-right)); }
+  .scene-footer { left: max(0.8rem, env(safe-area-inset-left)); right: max(0.8rem, env(safe-area-inset-right)); }
+  .scene-fallback { margin-inline: auto; }
+}
+
+:is([data-variant='gold'], [data-variant='ice']) {
+  background: radial-gradient(ellipse at 58% 67%, #223457, #0b132b 53%, #070e22);
+}
+
+:is([data-variant='gold'], [data-variant='ice']) .scene-shade {
+  background: radial-gradient(ellipse at 57% 41%, transparent 45%, #050a194f 100%);
+}
+
+:is([data-variant='gold'], [data-variant='ice']) .scene-name { color: #e9bd73; }
+:is([data-variant='gold'], [data-variant='ice']) .scene-title { color: #fff2d3; text-shadow: 0 3px 30px #060a18; transition: opacity 650ms ease; }
+:is([data-variant='gold'], [data-variant='ice'])[data-formed='false'] .scene-title { opacity: 0; }
+:is([data-variant='gold'], [data-variant='ice']) .scene-title em { color: #ffce75; }
+:is([data-variant='gold'], [data-variant='ice']) .scene-icon,
+:is([data-variant='gold'], [data-variant='ice']) .scene-button { background: #0e172cd9; border-color: #e7b86b54; color: #ffe6b4; }
+:is([data-variant='gold'], [data-variant='ice']) .scene-button:hover,
+:is([data-variant='gold'], [data-variant='ice']) .scene-icon:hover { background: #202c46; }
+:is([data-variant='gold'], [data-variant='ice']) .scene-replay { background: #e8ad59; color: #271504; border-color: #f6c575; }
+:is([data-variant='gold'], [data-variant='ice']) .scene-replay:hover { background: #ffcf79; }
+
+@media (max-aspect-ratio: 17/20) {
+  :is([data-variant='gold'], [data-variant='ice']) .scene-footer { justify-content: center; }
+  :is([data-variant='gold'], [data-variant='ice']) .scene-footer p { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-variant='gold'], [data-variant='ice']) .scene-title { transition: none; }
+}
